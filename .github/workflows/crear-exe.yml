@@ -1,0 +1,24 @@
+name: Crear PasarFotos.exe
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install pymobiledevice3 pyinstaller
+      - name: Crear .exe
+        run: pyinstaller --onefile --console --name PasarFotos --collect-all pymobiledevice3 pasar_fotos.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PasarFotos
+          path: dist/PasarFotos.exe
